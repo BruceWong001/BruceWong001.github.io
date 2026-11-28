@@ -21,6 +21,29 @@ layout: default
         background: rgba(0,0,0, {{ page.header-mask }});
     }
     {% endif %}
+
+    /* Bilingual (zh/en) toggle: shows .lang-zh by default, .lang-en only in EN mode.
+       Old posts without these wrappers are untouched.
+       !important is needed: the theme's `.intro-header .post-heading .subheading{display:block}`
+       out-ranks a plain .lang-en rule. */
+    .lang-en { display: none !important; }
+    body.lang-show-en .lang-en { display: block !important; }
+    body.lang-show-en .lang-zh { display: none !important; }
+    .lang-switch { display: none; margin-top: 16px; }
+    .lang-switch button {
+        border: 1px solid rgba(255,255,255,.6);
+        background: transparent;
+        color: rgba(255,255,255,.85);
+        font: 700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+        padding: 6px 14px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .lang-switch button.active {
+        background: #fff;
+        color: #17324d;
+        border-color: #fff;
+    }
 </style>
 <header class="intro-header" >
     <div class="header-mask"></div>
@@ -33,14 +56,20 @@ layout: default
                         <a class="tag" href="{{ site.baseurl }}/tags/#{{ tag }}" title="{{ tag }}">{{ tag }}</a>
                         {% endfor %}
                     </div>
-                    <h1>{{ page.title }}</h1>
+                    <h1 class="{% if page.title-en %}lang lang-zh{% endif %}">{{ page.title }}</h1>
+                    {% if page.title-en %}<h1 class="lang lang-en">{{ page.title-en }}</h1>{% endif %}
                     {% comment %}
                         always create a h2 for keeping the margin , Hux
                     {% endcomment %}
                     {% comment %} if page.subtitle {% endcomment %}
-                    <h2 class="subheading">{{ page.subtitle }}</h2>
+                    <h2 class="subheading {% if page.subtitle-en %}lang lang-zh{% endif %}">{{ page.subtitle }}</h2>
+                    {% if page.subtitle-en %}<h2 class="subheading lang lang-en">{{ page.subtitle-en }}</h2>{% endif %}
                     {% comment %} endif {% endcomment %}
                     <span class="meta">Posted by {% if page.author %}{{ page.author }}{% else %}{{ site.title }}{% endif %} on {{ page.date | date: "%B %-d, %Y" }}</span>
+                    <div class="lang-switch" id="lang-switch">
+                        <button type="button" data-lang="zh">中文</button>
+                        <button type="button" data-lang="en">EN</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -226,3 +255,57 @@ layout: default
     }
 </style>
 {% endif %}
+
+<!-- Bilingual zh/en toggle: self-activating only when the post contains a .lang-en block -->
+<script>
+(function () {
+    var sw = document.getElementById('lang-switch');
+    var box = document.querySelector('.post-container');
+    if (!sw || !box || !box.querySelector('.lang-en')) return;
+    sw.style.display = 'inline-block';
+
+    var KEY = 'bw-lang';
+    var lang = 'zh';
+    var hash = (location.hash || '').toLowerCase();
+    if (hash === '#en' || hash === '#zh') {
+        lang = hash.slice(1);
+    } else {
+        try {
+            var saved = localStorage.getItem(KEY);
+            if (saved === 'en' || saved === 'zh') lang = saved;
+        } catch (e) {}
+    }
+
+    function rebuildCatalog() {
+        var c = document.querySelector('.catalog-body');
+        if (!c || typeof generateCatalog !== 'function') return;
+        c.innerHTML = '';
+        generateCatalog('.catalog-body');
+        if (window.jQuery && jQuery.fn.onePageNav) {
+            jQuery('.catalog-body').onePageNav({
+                currentClass: 'active', changeHash: false, scrollSpeed: 700,
+                scrollOffset: 0, scrollThreshold: .2, padding: 80
+            });
+        }
+    }
+
+    function apply(l) {
+        document.body.classList.toggle('lang-show-en', l === 'en');
+        var bs = sw.querySelectorAll('button');
+        for (var i = 0; i < bs.length; i++) {
+            bs[i].classList.toggle('active', bs[i].getAttribute('data-lang') === l);
+        }
+        rebuildCatalog();
+    }
+
+    apply(lang);
+
+    sw.addEventListener('click', function (e) {
+        var b = e.target;
+        while (b && b !== sw && b.tagName !== 'BUTTON') b = b.parentNode;
+        if (!b || b === sw || !b.getAttribute || !b.getAttribute('data-lang')) return;
+        apply(b.getAttribute('data-lang'));
+        try { localStorage.setItem(KEY, b.getAttribute('data-lang')); } catch (err) {}
+    });
+})();
+</script>

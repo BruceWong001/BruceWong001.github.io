@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">在哪里思考，在哪里动手</title>
+  <desc id="desc">SDK 2.0 把 model loop 在哪里思考与 shell 和文件在哪里动手拆成独立决策。三种架构：Shared，全部会话住一个共享运行时，无沙箱，工具是宿主 API；Promotable，会话从共享运行时起步，需要 shell 时整体单向升入独立沙箱；Delegation，协调者驻共享运行时，派出 worker，每个 worker 一间独立沙箱。思考、动手、运维是三个独立决策。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526579"/>
+    </marker>
+    <style>
+      .bg { fill:#f5f8fc }
+      .card { fill:#fff; stroke:#b8c8da; stroke-width:2 }
+      .blue { fill:#e8f1ff; stroke:#3973b9 }
+      .purple { fill:#f0ebff; stroke:#7860ad }
+      .green { fill:#e9f7ef; stroke:#44845d }
+      .amber { fill:#fff3dc; stroke:#b7791f }
+      .nosb { fill:#f7fafc; stroke:#8aa0b5; stroke-width:2; stroke-dasharray:7 5 }
+      .title { font:700 27px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .head { font:700 20px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .body { font:18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#33485e }
+      .small { font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#435970 }
+      .tiny { font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#435970 }
+      .tag { font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#526579 }
+      .line { fill:none; stroke:#526579; stroke-width:3; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="650" rx="22"/>
+  <text class="title" x="56" y="52">在哪里思考，在哪里动手</text>
+  <text class="small" x="56" y="82">model loop 与 shell / 文件可以分开部署 —— 官方六种架构中的三种</text>
+
+  <rect class="purple" x="726" y="66" width="18" height="18" rx="4"/>
+  <text class="tag" x="752" y="80">思考 · model loop</text>
+  <rect class="amber" x="926" y="66" width="18" height="18" rx="4"/>
+  <text class="tag" x="952" y="80">动手 · shell / 文件</text>
+
+  <rect class="card" x="55" y="110" width="350" height="400" rx="16"/>
+  <text class="tag" x="80" y="142">Shared · 共享运行时</text>
+  <rect class="purple" x="80" y="165" width="300" height="100" rx="12"/>
+  <text class="head" x="230" y="202" text-anchor="middle">共享运行时</text>
+  <text class="tiny" x="230" y="230" text-anchor="middle">会话 A · 会话 B · 会话 C（轻对象）</text>
+  <path class="line" d="M230,265 L230,308"/>
+  <rect class="nosb" x="80" y="318" width="300" height="88" rx="12"/>
+  <text class="head" x="230" y="352" text-anchor="middle">无沙箱</text>
+  <text class="tiny" x="230" y="380" text-anchor="middle">工具 = 宿主 API / MCP / Web</text>
+  <text class="body" x="230" y="452" text-anchor="middle">会话没有容器冷启动</text>
+  <text class="small" x="230" y="482" text-anchor="middle">适合轻会话与助手类场景</text>
+
+  <rect class="card" x="425" y="110" width="350" height="400" rx="16"/>
+  <text class="tag" x="450" y="142">Promotable · 按需升入沙箱</text>
+  <rect class="purple" x="450" y="165" width="300" height="72" rx="12"/>
+  <text class="head" x="600" y="208" text-anchor="middle">共享运行时起步</text>
+  <path class="line" d="M530,237 L530,285"/>
+  <text class="tiny" x="548" y="252" text-anchor="start">需要 shell 时</text>
+  <text class="tiny" x="548" y="270" text-anchor="start">单向整体迁移</text>
+  <rect class="amber" x="450" y="290" width="300" height="88" rx="12"/>
+  <text class="head" x="600" y="324" text-anchor="middle">独立沙箱</text>
+  <text class="tiny" x="600" y="352" text-anchor="middle">同一 ID、同一段对话</text>
+  <text class="body" x="600" y="428" text-anchor="middle">只为需要沙箱的会话付容器成本</text>
+  <text class="small" x="600" y="458" text-anchor="middle">代价：一次沙箱启动等待</text>
+  <text class="small" x="600" y="484" text-anchor="middle">迁移单向，不可回退</text>
+
+  <rect class="card" x="795" y="110" width="350" height="400" rx="16"/>
+  <text class="tag" x="820" y="142">Delegation · 协调者 + Worker</text>
+  <rect class="purple" x="820" y="165" width="300" height="72" rx="12"/>
+  <text class="head" x="970" y="208" text-anchor="middle">协调者（共享运行时）</text>
+  <path class="line" d="M920,237 L898,288"/>
+  <path class="line" d="M970,237 L970,288"/>
+  <path class="line" d="M1020,237 L1042,288"/>
+  <rect class="amber" x="832" y="298" width="88" height="80" rx="10"/>
+  <text class="tiny" x="876" y="332" text-anchor="middle">worker</text>
+  <text class="tiny" x="876" y="356" text-anchor="middle">沙箱</text>
+  <rect class="amber" x="926" y="298" width="88" height="80" rx="10"/>
+  <text class="tiny" x="970" y="332" text-anchor="middle">worker</text>
+  <text class="tiny" x="970" y="356" text-anchor="middle">沙箱</text>
+  <rect class="amber" x="1020" y="298" width="88" height="80" rx="10"/>
+  <text class="tiny" x="1064" y="332" text-anchor="middle">worker</text>
+  <text class="tiny" x="1064" y="356" text-anchor="middle">沙箱</text>
+  <text class="body" x="970" y="428" text-anchor="middle">自包含的长任务并行执行</text>
+  <text class="small" x="970" y="458" text-anchor="middle">协调者等待时不烧模型调用</text>
+  <text class="small" x="970" y="484" text-anchor="middle">每 worker 一间独立沙箱</text>
+
+  <rect class="card" x="55" y="532" width="1090" height="84" rx="16"/>
+  <text class="body" x="600" y="568" text-anchor="middle">在哪里思考 · 在哪里动手 · 谁来运维 —— 三个独立决策</text>
+  <text class="small" x="600" y="598" text-anchor="middle">托管出路：GitHub Copilot cloud sandboxes（每会话一个托管 Linux 沙箱）· Foundry 托管 agent（微软跑 loop 和沙箱）</text>
+</svg>

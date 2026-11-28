@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">一个 Agent Loop，三种拿法</title>
+  <desc id="desc">同一个 Microsoft Copilot harness 以三种方式暴露：L1 产品内置（Copilot CLI 与 IDE），L2 自组装（Microsoft Copilot SDK 2.0，装进自己的应用），L3 全托管（Foundry 托管 harness，微软运行 loop 和沙箱）。L1/L2/L3 分层为本文归纳，非官方命名。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526579"/>
+    </marker>
+    <style>
+      .bg { fill:#f5f8fc }
+      .card { fill:#fff; stroke:#b8c8da; stroke-width:2 }
+      .blue { fill:#e8f1ff; stroke:#3973b9 }
+      .purple { fill:#f0ebff; stroke:#7860ad }
+      .green { fill:#e9f7ef; stroke:#44845d }
+      .amber { fill:#fff3dc; stroke:#b7791f }
+      .title { font:700 27px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .head { font:700 22px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .body { font:18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#33485e }
+      .small { font:16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#435970 }
+      .tag { font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#526579 }
+      .chip { font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#526579 }
+      .line { fill:none; stroke:#526579; stroke-width:3; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="650" rx="22"/>
+  <text class="title" x="56" y="58">一个 Agent Loop，三种拿法</text>
+  <text class="small" x="56" y="88">同一套生产 harness 的三种暴露方式（L1/L2/L3 分层为本文归纳，非官方命名）</text>
+
+  <rect class="card purple" x="250" y="118" width="700" height="95" rx="16"/>
+  <text class="head" x="600" y="157" text-anchor="middle">Microsoft Copilot harness</text>
+  <text class="body" x="600" y="190" text-anchor="middle">Copilot 全线产品背后的同一个 agent loop</text>
+
+  <path class="line" d="M350,215 L232,274"/>
+  <path class="line" d="M600,215 L600,274"/>
+  <path class="line" d="M850,215 L968,274"/>
+
+  <rect class="card blue" x="55" y="280" width="350" height="210" rx="16"/>
+  <text class="tag" x="80" y="313">L1 · 产品内置</text>
+  <text class="head" x="80" y="351">Copilot CLI / IDE</text>
+  <text class="body" x="80" y="388">loop 封装在产品里</text>
+  <text class="body" x="80" y="416">开箱即用，零基建</text>
+  <rect class="blue" x="80" y="438" width="62" height="30" rx="15"/>
+  <text class="chip" x="111" y="458" text-anchor="middle">GA</text>
+
+  <rect class="card green" x="425" y="280" width="350" height="210" rx="16"/>
+  <text class="tag" x="450" y="313">L2 · 自组装</text>
+  <text class="head" x="450" y="351">Microsoft Copilot SDK 2.0</text>
+  <text class="body" x="450" y="388">loop 装进你自己的应用</text>
+  <text class="body" x="450" y="416">六种语言绑定，GA</text>
+  <rect class="green" x="450" y="438" width="62" height="30" rx="15"/>
+  <text class="chip" x="481" y="458" text-anchor="middle">GA</text>
+
+  <rect class="card amber" x="795" y="280" width="350" height="210" rx="16"/>
+  <text class="tag" x="820" y="313">L3 · 全托管</text>
+  <text class="head" x="820" y="351">Foundry 托管 harness</text>
+  <text class="body" x="820" y="388">微软跑 loop 和沙箱</text>
+  <text class="body" x="820" y="416">你带来知识、技能和工具</text>
+  <rect class="amber" x="820" y="438" width="160" height="30" rx="15"/>
+  <text class="chip" x="900" y="458" text-anchor="middle">PUBLIC PREVIEW</text>
+
+  <rect class="card" x="55" y="522" width="1090" height="88" rx="16"/>
+  <text class="body" x="600" y="560" text-anchor="middle">不是三套技术，是同一套生产 harness 的三种暴露方式</text>
+  <text class="small" x="600" y="590" text-anchor="middle">谁跑 loop：产品内置 / 你的运行时 / 微软</text>
+</svg>
