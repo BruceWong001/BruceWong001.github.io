@@ -34,3 +34,5 @@ Temporary Items
 # debug file
 _site
 .jekyll-cache
+# Jekyll local build metadata
+.jekyll-metadata
