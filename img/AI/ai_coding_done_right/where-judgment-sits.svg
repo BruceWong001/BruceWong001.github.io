@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624" role="img" aria-labelledby="title desc">
+  <title id="title">开发者的判断放在哪一步</title>
+  <desc id="desc">上下两行做的是同一件事：把一段实现交给 AI。现在的接法：一句需求交给 AI，它读仓库、补业务规则、写代码、补测试，人最后读一大段 diff，判断挤到最后。调整之后：人先想清楚这一步做什么、什么结果算做对，写成用例和断言，再交给 AI 实现，先用成本较低的模型试；跑一遍用例，由断言判断结果；实现通过断言就可以了，人只 Review 断言，不再逐行读 AI 写的代码。断言暂时覆盖不到的部分，比如设计取舍和兼容性，人仍会看相应的实现。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#526579"/>
+    </marker>
+    <style>
+      .bg { fill:#f5f8fc }
+      .card { fill:#fff; stroke:#b8c8da; stroke-width:2 }
+      .blue { fill:#e8f1ff; stroke:#3973b9 }
+      .purple { fill:#f0ebff; stroke:#7860ad }
+      .green { fill:#e9f7ef; stroke:#44845d }
+      .chip { fill:#fff; stroke:#c9bfe6; stroke-width:1.5 }
+      .title { font:700 27px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .row { font:700 21px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .tag { font:700 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#526579 }
+      .tagb { fill:#2b5c99 }
+      .tagp { fill:#5f4a99 }
+      .tagg { fill:#35704c }
+      .body { font:20px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#33485e }
+      .small { font:17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#435970 }
+      .footnote { font:16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#5f7189 }
+      .note { font:700 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+      .noteb { fill:#2b5c99 }
+      .notep { fill:#5f4a99 }
+      .chiptext { font:700 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#4a3f7a }
+      .line { fill:none; stroke:#526579; stroke-width:3; marker-end:url(#arrow) }
+      .divider { stroke:#b8c8da; stroke-width:2; stroke-dasharray:8 8 }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="624" rx="22"/>
+  <text class="title" x="56" y="58">开发者的判断放在哪一步</text>
+  <text class="small" x="56" y="88">上下两行做的是同一件事：把一段实现交给 AI</text>
+
+  <text class="row" x="56" y="144">现在的接法</text>
+
+  <rect class="card" x="114" y="192" width="128" height="48" rx="24"/>
+  <text class="body" x="178" y="223" text-anchor="middle">一句需求</text>
+
+  <path class="line" d="M242,216 L345,216"/>
+
+  <rect class="card purple" x="353" y="164" width="481" height="104" rx="16"/>
+  <text class="tag tagp" x="375" y="194">AI</text>
+  <rect class="chip" x="375" y="210" width="84" height="36" rx="18"/>
+  <text class="chiptext" x="417" y="235" text-anchor="middle">读仓库</text>
+  <rect class="chip" x="481" y="210" width="116" height="36" rx="18"/>
+  <text class="chiptext" x="539" y="235" text-anchor="middle">补业务规则</text>
+  <rect class="chip" x="619" y="210" width="84" height="36" rx="18"/>
+  <text class="chiptext" x="661" y="235" text-anchor="middle">写代码</text>
+  <rect class="chip" x="725" y="210" width="84" height="36" rx="18"/>
+  <text class="chiptext" x="767" y="235" text-anchor="middle">补测试</text>
+
+  <path class="line" d="M834,216 L874,216"/>
+
+  <rect class="card blue" x="888" y="164" width="256" height="104" rx="16"/>
+  <text class="tag tagb" x="910" y="194">人</text>
+  <text class="body" x="910" y="226">读一大段 diff</text>
+  <text class="body" x="910" y="256">猜它做了哪些假设</text>
+
+  <text class="note notep" x="594" y="298" text-anchor="middle">什么算做对，在这里被模型补上</text>
+  <text class="note noteb" x="1016" y="298" text-anchor="middle">判断挤到最后</text>
+
+  <line class="divider" x1="56" y1="332" x2="1144" y2="332"/>
+
+  <text class="row" x="56" y="374">调整之后</text>
+
+  <rect class="card blue" x="56" y="392" width="244" height="132" rx="16"/>
+  <text class="tag tagb" x="78" y="422">人</text>
+  <text class="body" x="78" y="454">想清楚这一步做什么、</text>
+  <text class="body" x="78" y="482">什么结果算做对</text>
+  <text class="body" x="78" y="510">写成用例和断言</text>
+
+  <path class="line" d="M300,458 L345,458"/>
+
+  <rect class="card purple" x="353" y="392" width="244" height="132" rx="16"/>
+  <text class="tag tagp" x="375" y="422">AI</text>
+  <text class="body" x="375" y="464">实现</text>
+  <text class="body" x="375" y="494">先用成本较低的模型试</text>
+
+  <path class="line" d="M597,458 L642,458"/>
+
+  <rect class="card green" x="650" y="392" width="184" height="132" rx="16"/>
+  <text class="tag tagg" x="672" y="422">验收</text>
+  <text class="body" x="672" y="464">跑一遍用例</text>
+  <text class="body" x="672" y="494">由断言判断结果</text>
+
+  <path class="line" d="M834,458 L880,458"/>
+
+  <rect class="card blue" x="888" y="392" width="256" height="132" rx="16"/>
+  <text class="tag tagb" x="910" y="422">人</text>
+  <text class="body" x="910" y="464">只 Review 断言</text>
+  <text class="body" x="910" y="494">不再逐行读 AI 写的代码</text>
+
+  <text class="note noteb" x="178" y="552" text-anchor="middle">什么算做对，在这里由人定下</text>
+
+  <text class="footnote" x="56" y="592">断言暂时覆盖不到的部分，比如设计取舍和兼容性，我仍会看相应的实现。</text>
+</svg>

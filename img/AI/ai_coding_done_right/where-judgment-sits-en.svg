@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="672" viewBox="0 0 1200 672" role="img" aria-labelledby="title desc">
+  <title id="title">Where the developer's judgment happens</title>
+  <desc id="desc">Both rows do the same job: handing a piece of implementation to AI. In the usual flow, a one-line requirement goes to AI, which reads the repo, fills in business rules, writes code, and adds tests; the developer then reads a long diff, so the judgment gets squeezed to the end. In the adjusted flow, the developer first defines what this step must do and what counts as right, and writes cases and assertions; AI implements, with a cheaper model first; assertions decide; an implementation that passes the assertions is enough, and the developer reviews assertions only, without reading the AI's code line by line. Where assertions don't reach yet, such as design trade-offs and compatibility, the developer still reads the implementation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#526579"/>
+    </marker>
+    <style>
+      .bg { fill:#f5f8fc }
+      .card { fill:#fff; stroke:#b8c8da; stroke-width:2 }
+      .blue { fill:#e8f1ff; stroke:#3973b9 }
+      .purple { fill:#f0ebff; stroke:#7860ad }
+      .title { font:700 27px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .row { font:700 20px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#17324d }
+      .tag { font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#526579 }
+      .tagb { fill:#2b5c99 }
+      .tagp { fill:#5f4a99 }
+      .body { font:18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#33485e }
+      .small { font:16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#435970 }
+      .footnote { font:16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#5f7189 }
+      .note { font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+      .steplabel { font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif }
+      .noteb { fill:#2b5c99 }
+      .notep { fill:#5f4a99 }
+      .noteg { fill:#35704c }
+      .line { fill:none; stroke:#526579; stroke-width:3; marker-end:url(#arrow) }
+      .divider { stroke:#b8c8da; stroke-width:2; stroke-dasharray:8 8 }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="672" rx="22"/>
+  <text class="title" x="56" y="58">Where the developer's judgment happens</text>
+  <text class="small" x="56" y="88">Both rows do the same job: handing a piece of implementation to AI</text>
+
+  <text class="row" x="56" y="144">The usual flow</text>
+
+  <rect class="card" x="101" y="218" width="210" height="48" rx="24"/>
+  <text class="body" x="206" y="248" text-anchor="middle">one-line requirement</text>
+
+  <path class="line" d="M311,242 L485,242"/>
+
+  <rect class="card purple" x="496" y="164" width="267" height="156" rx="16"/>
+  <text class="tag tagp" x="518" y="194">AI</text>
+  <text class="body" x="518" y="226">reads the repo</text>
+  <text class="body" x="518" y="252">fills in business rules</text>
+  <text class="body" x="518" y="278">writes code</text>
+  <text class="body" x="518" y="304">adds tests</text>
+
+  <path class="line" d="M763,242 L846,242"/>
+
+  <rect class="card blue" x="854" y="164" width="290" height="156" rx="16"/>
+  <text class="tag tagb" x="876" y="194">Developer</text>
+  <text class="body" x="876" y="250">reads a long diff</text>
+  <text class="body" x="876" y="280">guesses its assumptions</text>
+
+  <text class="note notep" x="630" y="348" text-anchor="middle">the model fills in what counts as right</text>
+  <text class="note noteb" x="999" y="348" text-anchor="middle">judgment squeezed to the end</text>
+
+  <line class="divider" x1="56" y1="386" x2="1144" y2="386"/>
+
+  <text class="row" x="56" y="428">The adjusted flow</text>
+
+  <rect class="card blue" x="56" y="448" width="300" height="132" rx="16"/>
+  <text class="tag tagb" x="78" y="478">Developer</text>
+  <text class="body" x="78" y="508">define what this step must do</text>
+  <text class="body" x="78" y="536">and what counts as right</text>
+  <text class="body" x="78" y="564">write cases and assertions</text>
+
+  <path class="line" d="M356,536 L485,536"/>
+
+  <rect class="card purple" x="496" y="448" width="201" height="132" rx="16"/>
+  <text class="tag tagp" x="516" y="478">AI</text>
+  <text class="body" x="516" y="522">implement</text>
+  <text class="body" x="516" y="550">cheaper model first</text>
+
+  <path class="line" d="M697,536 L842,536"/>
+  <text class="steplabel noteg" x="776" y="521" text-anchor="middle">assertions decide</text>
+
+  <rect class="card blue" x="854" y="448" width="290" height="132" rx="16"/>
+  <text class="tag tagb" x="876" y="478">Developer</text>
+  <text class="body" x="876" y="522">review assertions only</text>
+  <text class="body" x="876" y="550">no line-by-line code reading</text>
+
+  <text class="note noteb" x="206" y="608" text-anchor="middle">what counts as right is decided here</text>
+
+  <text class="footnote" x="56" y="642">Where assertions don't reach yet (design trade-offs, compatibility), I still read the implementation.</text>
+</svg>
